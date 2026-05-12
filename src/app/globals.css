@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-dm-sans: 'DM Sans', sans-serif;
+  --font-syne: 'Syne', sans-serif;
+  --font-dm-mono: 'DM Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-dm-sans);
+  background: #0a0c14;
+  color: #e8eaf0;
+  min-height: 100vh;
+}
+
+.dark body {
+  background: #0a0c14;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2d3047; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4550ea; }
+
+/* Glass morphism */
+.glass {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.glass-light {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Input focus ring */
+.input-field {
+  @apply bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white/90 
+         placeholder:text-white/25 focus:outline-none focus:border-ink-500/70 focus:bg-white/10
+         transition-all duration-200 w-full;
+}
+
+.input-label {
+  @apply text-xs font-medium text-white/40 uppercase tracking-wider mb-1.5 block;
+}
+
+/* Glow effects */
+.glow-ink {
+  box-shadow: 0 0 30px rgba(69,80,234,0.15), 0 0 60px rgba(69,80,234,0.05);
+}
+
+/* Invoice print styles */
+@media print {
+  body { background: white !important; color: black !important; }
+  .no-print { display: none !important; }
+  .print-area { width: 100% !important; box-shadow: none !important; }
+}
+
+/* Number input */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; }
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(69,80,234,0.3); }
+  50% { box-shadow: 0 0 40px rgba(69,80,234,0.6); }
+}
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
